@@ -1,0 +1,46 @@
+{
+  "manifest_sha256": "cc8c99a331737b07cff560e8e1e08597ee63d8984aedb80c75a78a313488f113",
+  "rows": 7000,
+  "columns": [
+    "hazy",
+    "clear",
+    "scene",
+    "split",
+    "clear_hash",
+    "scene_group"
+  ],
+  "split_counts": {
+    "train": 5100,
+    "test": 1000,
+    "val": 900
+  },
+  "scenes_per_split": {
+    "test": 1000,
+    "train": 5100,
+    "val": 900
+  },
+  "scene_groups_per_split": {
+    "test": 550,
+    "train": 5086,
+    "val": 898
+  },
+  "missing_files": 0,
+  "hash_mismatches": 0,
+  "missing_examples": [],
+  "mismatch_examples": [],
+  "overlap": {
+    "train-val": {
+      "groups": 0,
+      "hashes": 0
+    },
+    "test-train": {
+      "groups": 0,
+      "hashes": 0
+    },
+    "test-val": {
+      "groups": 0,
+      "hashes": 0
+    }
+  },
+  "hazy_name_equals_gt_name": true
+}

@@ -1,0 +1,4 @@
+pair,identical_initial_weights
+band3 vs stable3c,True
+phase3c vs phase3c_off,True
+stable3 vs stable3c,True

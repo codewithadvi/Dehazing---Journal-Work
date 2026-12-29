@@ -1,0 +1,15 @@
+# Local datasets, training weights and disposable notebook state
+RESIDE-6K/
+checkpoints/
+*.pt
+*.pth
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+
+# Redundant local backups and unpacked handoff copies
+phase_results_backup_*/
+Phase5_backup_*/
+C_phase3c_*/
+C_stable3c_*/
+Untitled.ipynb

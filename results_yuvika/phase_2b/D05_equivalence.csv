@@ -1,0 +1,5 @@
+check,max_abs_output_diff,max_output,max_rel_grad_diff
+"C06c vs C04, same weights (float32 rounding only)",1.7881393432617188e-07,0.33513718843460083,1.0369693873732339e-07
+"C06 (uncompensated) vs C04, same weights (the Phase 2 bug)",0.007619678974151611,0.33322492241859436,0.003170102551433221
+"phase3c_off vs C06c, same amplitude weights (identical)",0.0,0.33513718843460083,3.0004899411210356e-11
+all-zero channels: gradients finite (must be True),,,1.0

@@ -1,0 +1,7 @@
+{
+  "model": "C_inverse_free",
+  "status": "completed",
+  "epochs": 5,
+  "best_psnr": 22.851523988627925,
+  "elapsed_minutes": 10.760788647333781
+}

@@ -1,0 +1,12 @@
+{
+  "name": "A05_original_retry1",
+  "epochs": 5,
+  "batch": 2,
+  "seed": 42,
+  "loss": "l1",
+  "lr": 0.0001,
+  "manifest_sha": "cc8c99a331737b07cff560e8e1e08597ee63d8984aedb80c75a78a313488f113",
+  "torch": "2.11.0.dev20260201+cu128",
+  "device": "cuda",
+  "size": 256
+}

@@ -1,0 +1,7 @@
+{
+  "model": "C_stable3",
+  "status": "completed",
+  "epochs": 5,
+  "best_psnr": 21.441940055315943,
+  "elapsed_minutes": 11.185557587941487
+}

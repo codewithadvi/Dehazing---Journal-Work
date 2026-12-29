@@ -1,0 +1,7 @@
+version,precision,psnr,ssim,nonfinite_images,error
+original_torch_fft,fp32,27.31045640323151,0.9238658547401428,0,
+original_torch_fft,fp16,,,-1,"NotImplementedError: ""polar_cuda"" not implemented for 'Half'"
+perconai_dft,fp32,27.310456237431076,0.9238658547401428,0,
+perconai_dft,fp16,,,900,
+stable_dft,fp32,27.310456505852127,0.9238658547401428,0,
+stable_dft,fp16,27.309833310043267,0.9238452911376953,0,

@@ -1,0 +1,10 @@
+run,seed,label,best_psnr,ssim,best_epoch,person,gpu,folder
+C_inverse_free,42,C02,22.659033326190087,0.8467551,4,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_inverse_free_seed42_5ep_l1
+C_inverse_free,43,C02,22.455815722895995,0.838181,5,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_inverse_free_seed43_5ep_l1
+C_inverse_free,44,C02,22.45158379344204,0.8362877,5,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_inverse_free_seed44_5ep_l1
+C_spatial,42,C03,20.987867272513476,0.8221963,5,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_spatial_seed42_5ep_l1
+C_spatial,43,C03,20.67345688752175,0.81431764,4,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_spatial_seed43_5ep_l1
+C_spatial,44,C03,20.95998395176765,0.81463957,5,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_spatial_seed44_5ep_l1
+C_stable3,42,C06 old,21.182290199059175,0.8197207,5,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_stable3_seed42_5ep_l1
+C_stable3,43,C06 old,20.655804562835115,0.81248355,4,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_stable3_seed43_5ep_l1
+C_stable3,44,C06 old,21.1803970447328,0.81404537,5,Yuvika,NVIDIA GeForce RTX 3050 4GB Laptop GPU,C:\Users\Yuvika\Downloads\Journal\phase_results\C_stable3_seed44_5ep_l1

@@ -1,0 +1,7 @@
+{
+  "model": "C_phase3",
+  "status": "completed",
+  "epochs": 5,
+  "best_psnr": 21.41394682387451,
+  "elapsed_minutes": 11.401211980978648
+}

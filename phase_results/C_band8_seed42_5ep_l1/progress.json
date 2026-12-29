@@ -1,0 +1,7 @@
+{
+  "model": "C_band8",
+  "status": "completed",
+  "epochs": 5,
+  "best_psnr": 22.267878598742982,
+  "elapsed_minutes": 11.121295241514842
+}

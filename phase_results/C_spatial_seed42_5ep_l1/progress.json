@@ -1,0 +1,7 @@
+{
+  "model": "C_spatial",
+  "status": "completed",
+  "epochs": 5,
+  "best_psnr": 21.18149222297173,
+  "elapsed_minutes": 10.501843329270681
+}
