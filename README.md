@@ -1,37 +1,65 @@
-# Image dehazing research
+# SpectralRepNet V2: evidence-driven image dehazing
 
-This project investigates efficient image dehazing with spatial, Fourier and wavelet processing, and tests whether adaptive routing improves on fixed combinations. Each phase folder contains its own research guide and the notebooks, experiment results, figures and handoff material associated with that phase.
+How can a small image dehazing model restore useful detail while remaining practical for edge cameras? This project studies that question through controlled experiments on **spatial convolutions, Fourier-informed channel gating and wavelet transforms**. It also tests a tempting hypothesis: can a model improve restoration by adapting the contribution of these operations to each image or region?
 
-## Follow the research
+The research extends the earlier SpectralRepNet architecture and its deployment study. The current work is **image-only research in progress**, by Advithiya Duddu and Yuvika. A final V2 architecture and journal contribution have not yet been established.
 
-| Phase | Question | Main finding | Read |
-|---|---|---|---|
-| 0 | How do we establish a reproducible baseline? | A shared split contains 5,100 training, 900 validation and 1,000 held-out test pairs. | [Baseline and data](phases/phase-0/README.md) |
-| 1 | Where does haze appear in frequency? | Ground-truth exchange experiments show large low-frequency effects. | [Frequency analysis](phases/phase-1/README.md) |
-| 2 and 2b | Which spectral designs work, and are they stable in FP16? | Spectral variants were screened, a normalization-scale confound corrected, and an FP16 rewrite evaluated. | [Spectral designs and stability](phases/phase-2/README.md) |
-| 3 | What does each expert contribute? | Fourier alone outperformed spatial alone in short screens; the mixed-expert oracle criterion failed. | [Expert ablations](phases/phase-3/README.md) |
-| 4 | Does expert order matter? | Spatial → wavelet → Fourier reached 22.92 ± 0.13 dB across three seeds, selected after viewing scores. | [Expert ordering](phases/phase-4/README.md) |
-| 5 | Does adaptive routing outperform fixed weights? | Routers adapted but did not meet the pre-agreed gain and repeatability criteria at this budget. | [Routing and controls](phases/phase-5/README.md) |
+> **Current result:** a lightweight Fourier-gated bottleneck is competitive; a fixed spatial → wavelet → Fourier sequence improves short-budget validation quality at higher parameter cost. The tested soft routers use their adaptive weights, but did not satisfy the project's predeclared superiority rule at five epochs. Longer matched training and independent evaluation remain necessary.
 
-Most reported model comparisons are five-epoch validation screens, not final test results. Phase 1 ground-truth exchanges are diagnostic oracles, not deployable dehazing scores. Longer finalist training and deployment checks were planned, but completion is not established by the available records. The phase guides are based on local files; the full shared research conversation could not be read and remains to be reconciled.
+## The problem and approach
 
-## Repository structure
+Haze reduces contrast and shifts colors toward atmospheric light. A common model is `I(x) = J(x)t(x) + A(1 − t(x))`, where `I` is the observed image, `J` the unknown clear scene, `t` transmission, and `A` atmospheric light. Recovering `J` from `I` alone is ill-posed: different scenes and haze conditions can produce similar inputs.
+
+We start with a lightweight RepVGG encoder–decoder and change its bottleneck while holding the surrounding protocol as consistent as possible. Spatial convolutions process local features; the Fourier gate uses global frequency magnitude statistics to scale feature channels; wavelets separate coarse and detail components. A Fourier-informed gate is **not** automatically a frequency-selective filter: the C02 gate applies one real gain per feature channel across the whole feature map.
 
 ```text
-phases/
-  phase-0/     baseline notebook, split and validation results
-  phase-1/     frequency notebook, figures and analysis
-  phase-2/     Fourier notebooks, stability results and Phase 2b exports
-  phase-3/     expert ablation results and handoff archive
-  phase-4/     sequential-order results and handoff archive
-  phase-5/     router notebook, tests, results and planned finalists
-shared/        cross-phase work log, conclusions and historical handoffs
+Hazy image → RepVGG encoder → candidate S / F / W bottleneck → decoder + skips → restored image
+                                      ↑
+                  compare individual, parallel, sequential and soft-weighted designs
 ```
 
-Each phase's `README.md` connects the research question, evidence and next step. The [combined Phase 2b–4 training notebook](phases/phase-2/notebooks/advi_phase2b_3_4_training.ipynb) contains work spanning those phases; it is kept in Phase 2 and referenced from the relevant guides. Historical reports describe the original handoff layout and may contain old paths.
+## Research map
 
-## Running the notebooks
+Phases 0–5 are complete as described below, with **Phase 2b** a corrective subphase. Each page explains the question, experiments, evidence, limitations and next step.
 
-The local RESIDE-6K dataset and model checkpoints are excluded from Git. Obtain them separately and edit each notebook's dataset and checkpoint paths. The original notebooks use a **shared working directory** containing `phase_results/`, and later runs depend on earlier outputs and checkpoints there. Notebook locations in this repository are for browsing; when executing, copy the required notebook into the working directory used for the original experiments (or configure the kernel's working directory and paths explicitly). See the [original handoff](shared/history/training-handoff.md) and the phase guides before running. A pinned environment and one-command reproduction are not yet provided.
+| Phase | Research question | Outcome | Guide |
+|---|---|---|---|
+| 0 | Can we establish a reliable baseline and data split? | Audited manifest; verified equivalent spectral formulations and a fresh baseline. | [Baseline](phases/phase-0/) |
+| 1 | Where does haze-related information appear in image frequencies? | Ground-truth exchange experiments emphasize coarse information; matched-budget tests qualify the wavelet comparison. | [Frequency analysis](phases/phase-1/) |
+| 2 | Do spectral variants and phase improve restoration? | Initial screening identified a confound; FP16 stability was studied separately. | [Fourier screening and stability](phases/phase-2/) |
+| 2b | Do better-controlled spectral gates change the decision? | Three-seed controls supported carrying C02 forward; no universal claim that band selection cannot help. | [Corrected experiments](phases/phase-2b/) |
+| 3 | What does each bottleneck expert contribute? | F-only led the individual screens; W-wll was selected as the simpler wavelet candidate. | [Expert ablations](phases/phase-3/) |
+| 4 | Do combinations and order matter? | S → W → F had the best observed mean among six tested orders; selected after viewing results. | [Composition and order](phases/phase-4/) |
+| 5 | Do adaptive weights improve over fixed alternatives? | The tested routers adapt, but do not meet the practical gain and repeatability rule at this budget. | [Routing and controls](phases/phase-5/) |
 
-The [work log](shared/history/YUVIKA_WORKLOG.md) and [Phase 3–4 conclusions](shared/reports/phase3_4_conclusions_and_next_steps.md) describe the original protocol and remaining work. Model selection uses validation data; the test split is held out.
+## Findings at a glance
+
+| Comparison | Observation | Interpretation |
+|---|---|---|
+| F-only vs S-only | 22.652 vs 20.869 dB | Five-epoch validation means across three seeds; F-only still has a spatial encoder and decoder. |
+| S → W → F vs F-only | 22.916 vs 22.652 dB | A quality/capacity tradeoff: 525,555 vs 230,387 parameters. |
+| Region router vs learned fixed sequence | 22.992 vs 22.960 dB | Mean gain ≈0.032 dB, with one negative seed; below the project's 0.2 dB rule. |
+| Stable DFT, historical checkpoint | FP32 27.310457 vs FP16 27.309833 dB | PyTorch validation on 900 images; TensorRT and target-device validation remain outstanding. |
+
+These are **validation screening results**, not final held-out test scores. Models were selected on validation, three seeds do not fully characterize training uncertainty, and the historically trained checkpoint may have seen images in the current validation split. Phase 1 coefficient exchanges use the clear reference and are diagnostic oracles, not deployable dehazing results. Do not compare these five-epoch L1 screens directly to historical 50-epoch test scores.
+
+## Protocol and data
+
+The frozen RESIDE-6K manifest contains **5,100 train, 900 validation and 1,000 held-out test pairs**. Scene grouping and exact clear-image hashes were used to avoid cross-split overlap; exact hashes cannot rule out all near duplicates. Manifest SHA-256: `cc8c99a331737b07cff560e8e1e08597ee63d8984aedb80c75a78a313488f113`.
+
+From Phase 2b onward the main screen uses 256 × 256 RGB inputs, L1 loss, AdamW (learning rate `1e-4`, weight decay `1e-2`), batch size 4, FP32, five epochs and seeds 42, 43 and 44. Select checkpoints using validation PSNR; report SSIM at that checkpoint. Initial Phase 0/2 runs used batch size 2 and one seed. See [Phase 0](phases/phase-0/) and the [research handoff](shared/reports/SpectralRepNet_V2_Complete_Research_Handoff.md) for the audit and exceptions.
+
+## What comes next
+
+1. **Analyze specialization without retraining:** use existing checkpoints, paired per-scene metrics and controlled haze conditions to test whether expert advantages are predictable.
+2. **Compare selected finalists fairly:** run matched longer-budget static models, consider omitted two-expert sequences, and add a matched fixed/region pair if a routing claim remains a goal. The supplied 30-epoch notebook has no confirmed results in the handoff.
+3. **Freeze the design and evaluate:** study losses and external generalization with clean splits, then evaluate the held-out test set after choices are fixed.
+4. **Measure deployment:** validate exported precision, latency, memory and energy on the actual target device; investigate downstream detection and failure cases.
+
+The detailed [research roadmap](docs/ROADMAP.md) distinguishes proposals from completed work.
+
+## Find the evidence and run the work
+
+Each phase contains its notebooks, results and original figures where available. The [full research handoff](shared/reports/SpectralRepNet_V2_Complete_Research_Handoff.md) preserves the wider research history, decisions and numerical appendix; its historical claims are transcribed from prior reports rather than independently reproduced here. CSVs and notebook outputs take precedence when checking an exact result.
+
+The dataset and trained checkpoints are excluded from Git and must be obtained separately. Notebooks originally shared a working directory containing `phase_results/`; configure their paths or run from that working directory and inspect each notebook before executing. Later notebooks depend on earlier checkpoints. A pinned environment and one-command reproduction are not yet available. See the [original handoff](shared/history/training-handoff.md) and individual phase pages for files and limitations.

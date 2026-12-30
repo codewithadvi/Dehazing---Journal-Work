@@ -15,6 +15,10 @@ The team screened all six orders using the same 5-epoch, three-seed validation p
 
 The mean of six orders exceeded the parallel S+F+W model by 0.28 dB [0.21, 0.35], paired per image. S → W → F exceeded F alone by 0.26 dB [0.19, 0.34]. The best order was selected after inspecting results, and the top three are close; these are short validation screens.
 
+![Six sequential orders and seed standard deviations](results/order-screen.svg)
+
+The error bars are sample standard deviations across three training seeds; the paired confidence intervals above describe a different source of uncertainty. All six three-expert sequences have 525,555 parameters, compared with 230,387 for F-only. Phase 4 did not test all two-expert sequences; an efficient pair may be a useful future candidate. The 900-image validation set was used for selection and is not independent confirmation of the chosen order. [Figure-generation script](../../docs/make-result-figures.ps1).
+
 [Full conclusions and context](../../shared/reports/phase3_4_conclusions_and_next_steps.md) · [Summary CSV](exports/phase4_export_20261225_104731/Phase4_summary.csv) · [Export](exports/phase4_export_20261225_104731/)
 
 [Phase 4 run results](results/) · [Handoff archive](archives/) · [Combined Phase 2b–4 notebook](../phase-2/notebooks/advi_phase2b_3_4_training.ipynb)
